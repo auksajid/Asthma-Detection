@@ -1,0 +1,47 @@
+# Values marked [paper] come from the manuscript; [assumed] are choices made where it is silent or inconsistent.
+seed: 42
+audio:
+  sample_rate: 8000        # [paper] (Sec 2.6 also says 4000 Hz)
+  window_s: 2.0            # [paper]
+  hop_s: 1.0               # [paper]
+  frame_ms: 25             # [paper] Hamming (Eq. 4 text says Hanning)
+  frame_hop_ms: 10         # [paper]
+  n_fft: 1024              # [assumed]
+  n_mels: 128              # [paper] 128x128 input
+  mel_frames: 128          # [paper] 201 native frames are resized to 128
+  wavelet: db8             # [paper]
+  wavelet_level: 5         # [paper]
+  min_snr_db: null         # [paper: 20] off by default: estimator is crude and rejects most lung sounds
+quality:
+  motion_rms_g: 0.5        # [paper]
+  motion_band_hz: [1, 15]  # [paper]
+  min_valid_fraction: 0.8  # [paper]
+  max_gap_s: 30            # [assumed] longer gaps are not imputed
+physio:
+  hrv_context_s: 300       # [assumed] HRV cannot be computed from a 2 s window
+  rr_context_s: 30         # [assumed] a 2 s window holds less than one breath
+sequence:
+  length: 10
+  stride: 10
+model:
+  lstm_hidden: 128         # [paper]
+  lstm_layers: 2           # [paper]
+  attention_dim: 64        # [paper]
+  embed_dim: 128           # [paper]
+  dropout: 0.3             # [assumed]
+train:
+  folds: 3
+  val_fraction: 0.2        # [assumed] patients held out of each training fold
+  batch_size: 8            # [assumed] x accumulate = 64 [paper]
+  accumulate: 1
+  epochs: 2
+  patience: 10             # [paper]
+  lr: 0.0003               # [paper] (text also prints 0.001)
+  weight_decay: 0.0001     # [paper] applied as AdamW
+  modality_dropout: 0.15   # [assumed]
+svm:
+  C: 1.0                   # [assumed]
+  gamma: scale             # [assumed]
+alerts:
+  thresholds: [0.35, 0.60, 0.80]  # [paper]
+  cooldown_s: 300                 # [paper]

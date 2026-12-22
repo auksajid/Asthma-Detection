@@ -1,5 +1,8 @@
 # Multimodal asthma exacerbation classifier
 
+Implementation of the method in `Asthma_V1.pdf` (pages 5-19 of 36 were available).
+**Research code only. Not a medical device; do not use it to make or delay care decisions.**
+
 ## Install
     python -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
@@ -91,4 +94,3 @@ so it explains the network rather than the SVM).
 - Audio is 8 kHz in most places and 4000 Hz in Sec 2.6; an ECG is mentioned but no ECG sensor listed.
 - Environmental features are counted as 2 (Sec 4.2) and 12 (Table 3).
 - Learning rate is printed as "3e-4 0.001"; F_a is T x 39 in one place and T x 45 in another.
-
